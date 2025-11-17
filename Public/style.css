@@ -1,0 +1,319 @@
+* {
+    box-sizing: border-box;
+    font-family: "Fira Code Medium", monospace;
+    user-select: none;
+    color: #3f3f3f;
+}
+
+/*NAVBAR*/
+.navbar {
+    background: #e9ecef;
+    border-radius: 10px;
+    padding: 0.5rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-button a {
+    text-decoration: none;
+}
+
+.nav-button button {
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+    color: #333;
+    font-weight: bold;
+    font-family: "Fira Code Medium", monospace;
+}
+
+.nav-button button:hover {
+    background: #18ac81;
+    color: #fff;
+}
+
+.nav-button button.active {
+    background: #127e5f;
+    color: #fff;
+}
+
+.nav-button button.active:hover {
+    color: white;
+    background: #18ac81;
+    border-color: #127e5f;
+}
+
+@media (max-width: 600px) {
+    .nav-list {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .nav-button button {
+        width: 100%;
+        text-align: left;
+    }
+}
+/*END NAVBAR*/
+
+.index-table {
+    width: 95vw;
+    margin: 0 auto;
+}
+
+.book-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    width: 95vw;
+    margin: 1vh auto;
+}
+
+/* INDIVIDUAL CARD */
+.book-card {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.book-card:hover {
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+}
+
+.book-card-cover {
+    width: 150px;
+    height: auto;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+.book-card-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.book-card-title {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.book-card-authors {
+    font-style: italic;
+    margin: 0.2rem 0 1rem;
+    color: #555;
+}
+
+.book-card-meta {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.book-card-meta li {
+    margin-bottom: 0.3rem;
+}
+
+/* --- ACTION BUTTONS --- */
+.book-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: -.5em;
+    margin-left: auto;
+}
+
+.book-card-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3rem;
+    padding: .6rem .8rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.book-card-actions button:hover {
+    background: #f0f0f0;
+}
+
+.book-card-actions .fa-trash {
+    color: #d9534f;
+}
+
+.book-card-actions .fa-edit {
+    color: #0275d8;
+}
+
+/* + BUTTON ABOVE TABLE */
+.table-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.8rem;
+}
+
+.table-header button {
+    background: #e0e0e0;
+    border: none;
+    color: #333;
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.table-header button:hover {
+    background: #20c997;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.table-header button:hover i {
+    color: #fff;
+}
+
+.table-header .fa-plus {
+    font-size: 1.2rem;
+}
+
+/* Responsive: 1 column on small screens */
+@media (max-width: 600px) {
+    .book-card-grid {
+        grid-template-columns: 1fr; /* stack into one column */
+    }
+
+    .book-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .book-card-cover {
+        width: 70%;
+    }
+
+    .book-card-info {
+        align-items: center;
+    }
+
+    .book-card-meta {
+        text-align: left; /* keep labels aligned */
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .book-card-actions {
+        flex-direction: row; /* buttons side by side on mobile */
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    .author-card-bio {
+        text-align: left;
+        margin: 2vh 5vh 0 0;
+    }
+
+    .author-card-name {
+        margin: 0 3vw 0 0;
+    }
+}
+
+/* AUTHORS - INDEX*/
+.authors-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0;
+}
+.authors-header form {
+    margin: 0 auto;
+}
+.authors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(45%, 1fr));
+    gap: 1rem;
+}
+
+.author-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+.author-card-info {
+    flex: 1;
+}
+
+.author-card-name {
+    font-size: 1.2rem;
+    margin: 0 1rem .5rem 0;
+}
+
+.author-card-bio {
+    font-size: 0.95rem;
+    color: #555;
+    margin: 0 5vh 0 0;
+    text-align: justify;
+}
+
+.author-card-actions {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    flex-direction: row;
+    gap: 0.2rem;
+}
+
+.author-card-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: .4rem .6rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.author-card-actions button:hover {
+    background: #f0f0f0;
+}
+
+.author-card-actions .fa-trash {
+    color: #d9534f;
+}
+
+.author-card-actions .fa-edit {
+    color: #0275d8;
+}
+/*AUTHORS END*/
